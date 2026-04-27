@@ -1,8 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import { SiteLayout } from "@/components/site-layout";
 import { SectionHeader } from "@/components/section-header";
 import { leaderboard } from "@/data/mock";
 import { TrendingDown, TrendingUp, Minus } from "lucide-react";
-import { useState } from "react";
 
 const LeaderboardPage = () => {
   const [region, setRegion] = useState("ALL");

@@ -1,8 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import { SiteLayout } from "@/components/site-layout";
 import { SectionHeader } from "@/components/section-header";
 import { tournaments, liveMatches, playerStats } from "@/data/mock";
 import { TournamentCard } from "@/components/tournament-card";
-import { useState } from "react";
 import { Bell, Trophy, Target, Zap, Crosshair } from "lucide-react";
 
 const tabs = ["REGISTERED", "ONGOING", "COMPLETED"] as const;

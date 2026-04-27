@@ -1,4 +1,7 @@
-import { Link, useNavigate } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import heroArena from "@/assets/hero-arena.jpg";
@@ -8,13 +11,13 @@ interface Props {
 }
 
 const AuthPage = ({ mode }: Props) => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [touched, setTouched] = useState(false);
   const isLogin = mode === "login";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate("/dashboard");
+    router.push("/dashboard");
   };
 
   return (
@@ -22,11 +25,11 @@ const AuthPage = ({ mode }: Props) => {
       {/* Visual side */}
       <div className="hidden lg:flex relative bg-card border-r-2 border-steel overflow-hidden flex-col p-10 justify-between">
         <div className="absolute inset-0">
-          <img src={heroArena} alt="" className="w-full h-full object-cover grayscale contrast-125 opacity-30" />
+          <img src={heroArena.src} alt="" className="w-full h-full object-cover grayscale contrast-125 opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-br from-magenta/30 via-transparent to-cyan/20" />
           <div className="absolute inset-0 bg-stripes opacity-10" />
         </div>
-        <Link to="/" className="relative z-10 flex items-center gap-3">
+        <Link href="/" className="relative z-10 flex items-center gap-3">
           <div className="size-3 bg-acid animate-flicker" />
           <span className="font-display font-black text-xl tracking-widest">
             NEXUS_CORE<span className="text-magenta">//</span>
@@ -60,7 +63,7 @@ const AuthPage = ({ mode }: Props) => {
       {/* Form side */}
       <div className="flex flex-col p-6 lg:p-12">
         <div className="flex justify-between items-center mb-12">
-          <Link to="/" className="text-xs uppercase tracking-widest text-muted-foreground hover:text-acid">
+          <Link href="/" className="text-xs uppercase tracking-widest text-muted-foreground hover:text-acid">
             [ &lt; RETURN_HOME ]
           </Link>
           <ThemeToggle />
@@ -153,7 +156,7 @@ const AuthPage = ({ mode }: Props) => {
 
               <div className="text-center text-xs uppercase tracking-widest text-muted-foreground mt-6">
                 {isLogin ? "NO ACCOUNT? " : "ALREADY ENLISTED? "}
-                <Link to={isLogin ? "/register" : "/login"} className="text-acid hover:text-magenta">
+                <Link href={isLogin ? "/register" : "/login"} className="text-acid hover:text-magenta">
                   {isLogin ? "[REGISTER]" : "[SIGN_IN]"}
                 </Link>
               </div>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { SiteLayout } from "@/components/site-layout";
 import { SectionHeader } from "@/components/section-header";

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { SiteLayout } from "@/components/site-layout";
 import { TournamentCard } from "@/components/tournament-card";
 import { SectionHeader } from "@/components/section-header";
@@ -31,13 +31,13 @@ const Index = () => {
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-start gap-5">
               <Link
-                to="/tournaments"
+                href="/tournaments"
                 className="bg-acid text-black font-display font-black text-lg md:text-xl px-8 py-4 border-2 border-acid shadow-arcade hover:shadow-none hover:translate-x-1.5 hover:translate-y-1.5 transition-all uppercase tracking-tight"
               >
                 Enter Arena [&gt;]
               </Link>
               <Link
-                to="/leaderboard"
+                href="/leaderboard"
                 className="group bg-card text-foreground font-display font-bold text-lg md:text-xl px-8 py-4 border-2 border-steel hover:border-cyan transition-colors flex items-center gap-3 uppercase"
               >
                 Spectate Nodes
@@ -66,7 +66,7 @@ const Index = () => {
                 <div className="mt-3 aspect-video bg-background border border-steel relative overflow-hidden group">
                   <div className="absolute inset-0 bg-cyan/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors" />
                   <img
-                    src={heroArena}
+                    src={heroArena.src}
                     alt="Live arena feed"
                     width={1600}
                     height={900}
@@ -92,7 +92,7 @@ const Index = () => {
             eyebrow="ACTIVE FRONTS // SANCTIONED"
             title="Featured Brackets"
             action={
-              <Link to="/tournaments" className="text-xs font-bold uppercase tracking-widest text-acid hover:text-foreground transition-colors flex items-center gap-2">
+              <Link href="/tournaments" className="text-xs font-bold uppercase tracking-widest text-acid hover:text-foreground transition-colors flex items-center gap-2">
                 Full Directory <ArrowRight className="size-3" />
               </Link>
             }
@@ -152,7 +152,7 @@ const Index = () => {
           <SectionHeader eyebrow="SANCTIONED TITLES" title="Battle Stations" />
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {games.map((g) => (
-              <Link key={g.id} to="/tournaments" className="group relative aspect-[4/5] bg-card border-2 border-steel overflow-hidden hover:border-acid transition-colors">
+              <Link key={g.id} href="/tournaments" className="group relative aspect-[4/5] bg-card border-2 border-steel overflow-hidden hover:border-acid transition-colors">
                 <img
                   src={g.image}
                   loading="lazy"
@@ -178,7 +178,7 @@ const Index = () => {
             eyebrow="GLOBAL ELO // TOP 10"
             title="Operator Rankings"
             action={
-              <Link to="/leaderboard" className="text-xs font-bold uppercase tracking-widest text-acid hover:text-foreground transition-colors flex items-center gap-2">
+              <Link href="/leaderboard" className="text-xs font-bold uppercase tracking-widest text-acid hover:text-foreground transition-colors flex items-center gap-2">
                 Full Ladder <ArrowRight className="size-3" />
               </Link>
             }
@@ -253,7 +253,7 @@ const Index = () => {
             <span className="text-magenta">Take The Pot.</span>
           </h2>
           <Link
-            to="/register"
+            href="/register"
             className="inline-block bg-acid text-black font-display font-black text-xl px-10 py-5 border-2 border-acid shadow-arcade hover:shadow-none hover:translate-x-1.5 hover:translate-y-1.5 transition-all uppercase mt-4"
           >
             Initialize Operator [&gt;]

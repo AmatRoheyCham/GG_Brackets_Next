@@ -1,11 +1,10 @@
-import { useParams, Link } from "react-router-dom";
+import Link from "next/link";
 import { SiteLayout } from "@/components/site-layout";
 import { tournaments } from "@/data/mock";
 import { StatusBadge } from "@/components/status-badge";
 import { SectionHeader } from "@/components/section-header";
 import { ArrowLeft, Trophy, Users, Calendar, Shield } from "lucide-react";
 
-// Bracket data — single elim 8 teams
 const bracket = {
   rounds: [
     {
@@ -31,8 +30,12 @@ const bracket = {
   ],
 };
 
-const TournamentDetail = () => {
-  const { slug } = useParams();
+export default async function TournamentDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const t = tournaments.find((x) => x.slug === slug) ?? tournaments[0];
 
   return (
@@ -45,7 +48,7 @@ const TournamentDetail = () => {
           <div className="absolute inset-0 bg-stripes opacity-20" />
         </div>
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-16 relative z-10">
-          <Link to="/tournaments" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-acid mb-6">
+          <Link href="/tournaments" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-acid mb-6">
             <ArrowLeft className="size-3" /> All Brackets
           </Link>
           <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
@@ -83,7 +86,7 @@ const TournamentDetail = () => {
           <SectionHeader eyebrow="ELIMINATION TREE" title="Bracket // Single Elim" />
           <div className="overflow-x-auto pb-4">
             <div className="flex gap-12 min-w-[900px]">
-              {bracket.rounds.map((round, ri) => (
+              {bracket.rounds.map((round) => (
                 <div key={round.name} className="flex-1 flex flex-col" style={{ justifyContent: "space-around" }}>
                   <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-4 font-bold border-b border-steel pb-2">
                     [{round.name}]
@@ -182,6 +185,4 @@ const TournamentDetail = () => {
       </section>
     </SiteLayout>
   );
-};
-
-export default TournamentDetail;
+}

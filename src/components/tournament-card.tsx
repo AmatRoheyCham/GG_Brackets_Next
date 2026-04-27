@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { Tournament } from "@/data/mock";
 import { StatusBadge } from "@/components/status-badge";
 
@@ -26,7 +26,7 @@ const titleHoverByStatus = {
 export const TournamentCard = ({ t }: { t: Tournament }) => {
   return (
     <Link
-      to={`/tournaments/${t.slug}`}
+      href={`/tournaments/${t.slug}`}
       className={`bg-card border-2 border-steel flex flex-col group transition-colors relative ${accentByStatus[t.status]}`}
     >
       <div className="absolute -top-3 left-4 z-10">
